@@ -1,5 +1,26 @@
 # Aether NAM changelog
 
+## 0.6.1 — GPU GRU, knob-conditioned models, faster GPU RNNs
+
+- **GRU models on the GPU.** AIDA-X / RTNeural and GuitarML GRU models (both gate
+  styles: PyTorch / Keras reset_after, and Keras reset_after=False), stacked RNNs
+  (up to 4 layers) and LSTM JSON with a tanh head now run on the GPU through a
+  generated recurrent kernel. Each gate row's sums are split over up to 8 GPU
+  threads and the weights are cached in on-chip memory when they fit. Every
+  model is checked against Aether's CPU RNN engine before it plays. On a 512 MB
+  integrated Radeon: GRU-12 to GRU-40 about 1 ms per 512-sample block, GRU-64
+  2.6 ms (budget 4 ms at 48 kHz), max difference to the CPU below 1e-6.
+- **Knob-conditioned models** (GuitarML / Proteus-style `"input_size": 2`, captured
+  at several settings of a gain, drive or EQ knob) now load. The new **Model knob**
+  (Routing card, lit while such a model is loaded; host parameter "Model Knob")
+  picks the setting; it glides over about 20 ms so it never clicks. CPU and GPU.
+- **Faster GPU for JSON LSTMs.** AIDA-X / GuitarML LSTM JSON now also uses the new
+  kernel. Real 40-unit models (AnalogX Genesis profiles) take about 2 ms per block
+  on the 512 MB iGPU, where the 0.6.0 GPU LSTM engine needed 8 ms and fell back to
+  the CPU. The 0.6.0 engine stays as the fallback.
+- The status line names the kind: "GPU active (AIDA-X / RTNeural GRU): ...",
+  with "(Model Knob)" for a conditioned model.
+
 ## 0.6.0 — GPU WaveNet, small GPUs, JSON models, Eco CPU
 
 - **GPU WaveNet.** WaveNet models (A1 standard / lite / feather / nano, most

@@ -10,12 +10,23 @@ Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ## Download
 
-Get **AetherNam-0.6.0-Windows-Setup.exe** from the
+Get **AetherNam-0.6.1-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice) and the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
+
+## New in 0.6.1
+
+- **GRU on the GPU**: AIDA-X / RTNeural and GuitarML GRU models (both gate
+  styles), stacked RNNs and tanh-head LSTMs run on the graphics card, checked
+  against the CPU first. GRU-12 to GRU-40: about 1 ms per 512-sample block on a
+  512 MB integrated Radeon.
+- **Knob models**: GuitarML files captured at several settings of a knob
+  (`"input_size": 2`) load; the new **Model knob** picks the setting.
+- **Faster GPU for JSON LSTMs**: about 4x faster than 0.6.0, so 40-unit models now
+  fit on small iGPUs (~2 ms per block instead of falling back to the CPU).
 
 ## New in 0.6.0
 
@@ -34,7 +45,7 @@ Full history: [CHANGELOG.md](CHANGELOG.md).
 
 ## What's inside
 
-- NAM engine: `.nam`, `.json` and `.wav` linear models, 3-capture morph, up to
+- NAM engine: `.nam`, `.json` (incl. knob-conditioned) and `.wav` linear models, 3-capture morph, up to
   3 bands, 2x / 4x / 8x oversampling, Multi-core, GPU, Eco CPU.
 - 13 studio console / mic preamps with their own faceplate skins.
 - Tape machine (speed, NAB/IEC, bias, wow & flutter, wear, azimuth, hiss).
