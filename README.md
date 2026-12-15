@@ -28,6 +28,20 @@ Requirements: Windows 10/11 x64, a CPU with AVX2.
 - **Faster GPU for JSON LSTMs**: about 4x faster than 0.6.0, so 40-unit models now
   fit on small iGPUs (~2 ms per block instead of falling back to the CPU).
 
+## Tested on a real model library (0.6.1)
+
+All **143** GuitarML-format models of the AnalogX Genesis profile library (LSTM,
+40 hidden units; 8 of them knob-conditioned) were run through the test suite on a
+512 MB integrated Radeon (Ryzen 5 4500U):
+
+| | Result |
+|---|---|
+| Load and play on the CPU | 143 / 143 (none rejected) |
+| Accepted on the GPU | 143 / 143 |
+| GPU time per 512-sample block | 1.79 to 2.29 ms, average 1.94 ms (budget 4 ms at 48 kHz) |
+| Max difference GPU vs CPU | 1.3e-5 worst case, about 6e-7 typical |
+| 0.6.0 GPU LSTM engine on the same models | 0 / 143 (about 8.3 ms per block, too slow: CPU fallback) |
+
 ## New in 0.6.0
 
 - **GPU WaveNet**: WaveNet captures (A1 standard / lite / feather / nano, most
