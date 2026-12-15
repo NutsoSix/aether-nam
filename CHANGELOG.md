@@ -1,0 +1,138 @@
+# Aether NAM changelog
+
+## 0.6.0 — GPU WaveNet, small GPUs, JSON models, Eco CPU
+
+- **GPU WaveNet.** WaveNet models (A1 standard / lite / feather / nano, most
+  custom WaveNets) now run on the GPU. Aether writes and compiles a compute
+  kernel for each model when it loads, and checks its output against the NAM
+  core before it plays. 512 MB integrated Radeon (Ryzen 5 4500U): A1 standard
+  1.0 ms per 512-sample block, max difference to the CPU 5e-6.
+- **Small GPUs.** The GPU needs 256 MB (was 2 GB): 400 / 512 MB cards and
+  integrated Radeon / Intel GPUs qualify. The discrete card is tried first.
+  GPU LSTM also runs on these cards now (1.2 ms per block on the same iGPU).
+- **JSON models.** The file dialog takes `.json`: NAM-format JSON, AIDA-X /
+  RTNeural (Keras) and GuitarML (PyTorch) LSTM and GRU models, skip connection
+  included. LSTM JSON models can run on the GPU.
+- **Eco CPU** toggle: NAM's fast tanh / sigmoid. WaveNet A1 standard 19.6% to
+  5.1% of one core; difference -61 dB. Models without tanh are unchanged.
+- Switching GPU or Eco CPU rebuilds the loaded models (before, you had to load
+  them again). A GPU that stops responding while playing now hands every model
+  to the CPU and says so (before, the slot went silent).
+- Fixed: the GPU LSTM fallback path for drivers that refuse shared GPU memory
+  copied its buffers the wrong way round and could never work.
+- Model files with non-ASCII characters in the path load correctly.
+- Default off: old sessions sound the same.
+
+## 0.5.1 — multi-core NAM
+
+- New **Multi-core** toggle (Routing & Oversampling card): the NAM models of
+  each channel and band run on several CPU cores at once. Same output, sample
+  for sample. Stereo, 3 bands, 2x oversampling with WaveNet A1 models: 12.2 ms
+  to 3.8 ms per 256-sample buffer on a 6-core PC.
+- All instances share one worker pool. A busy pool makes the other instances
+  run single-threaded for that buffer, so many instances (or StemDrive Console
+  copies) never overload the CPU.
+- Off while GPU mode is active. Default off: old sessions are unchanged.
+
+## 0.5.0 — full S-50 / ASR-10 faceplate pages, S-50 punch and deep lows
+
+- Header view switch CONSOLE / S-50 / ASR-10. The S-50 and ASR-10 views are
+  the complete standalone hardware plates; every control is an Aether
+  parameter. A plate's BYPASS takes that machine in or out of the sampler chain.
+- ASR-10: DAC model, interpolation, clock engine, resolution, custom clock,
+  1-4 resample passes, Treble Air, HF Width, HPF / LPF, input / mix / output.
+- S-50 (DSP = standalone S-50 1.2.0): new Punch control, new Deep 6-Point
+  interpolation (default), deeper Low End (+5 dB at 50 Hz at full), full
+  80 Hz phase rotation (the old blend notched the kick), Full Range clock,
+  Pitch Grit now +/-12 st.
+- Sampler Drive pushes both machines at roughly the same level.
+- Sessions with the S-50 on load the new S-50 defaults and sound fuller.
+
+## 0.4.1 — refreshed S-50 / ASR-10 sampler engines (effects)
+
+- The Sampler page runs the current S-50 Super Engine 1.1.0 and ASR-10 Super
+  Engine 0.4.0 DSP, the same code as the standalone plugins.
+- New controls: **S-50 Rate** (15 / 30 kHz), **S-50 Softness** (8-stage
+  envelope), **S-50 Pitch Grit** (pitched-down-sample grit without changing
+  pitch), **ASR Filter Snap** (dual series filters) and **ASR ESP Depth**
+  (ESP glue, ensemble width, early reflections).
+- `S-50 > ASR-10` follows the chain recipe: hot S-50 input through Mix Out,
+  then the ASR-10 at 29.76 kHz with filters and ESP.
+- Everything stays an audio effect: no MIDI, no pitch change, no added latency.
+- Sessions from 0.4.0 load with the new controls at their defaults; with the
+  sampler on they will sound a little different (updated engines).
+
+## 0.4.0 — 13 studio preamps, preamp skins, ASIO standalone
+
+**Input preamps.** The drive stage is now a selectable studio preamp: 13
+console and mic preamp types for vocals, drums, bass and instruments (not guitar
+amps): CLEAN 101, BRIT 73, PUNCH 312, CONSOLE 4K, TUBE 610, VALVE 737,
+BROADCAST 76, ABBEY TG, ISLAND 69, RED 110, A-RANGE, GERMANIUM, VOX TUBE.
+Each has its own transformer and EQ voicing and saturation curve (valve,
+transformer, op-amp or VCA), with anti-aliased drive. Small-signal gain stays at
+unity, so the preamp shapes tone and only adds harmonics when you raise **Pre
+gain**. Switching is a click-free 20 ms crossfade. "Aether (no preamp)" is the
+default, so older sessions sound unchanged. See PREAMPS.md for each preamp's
+sound and best uses.
+
+**Preamp skins.** The faceplate, panels, knobs and tabs take the selected
+preamp's colours (BRIT 73 blue-grey with red knobs, PUNCH 312 black and blue,
+TUBE 610 brown and amber, RED 110 crimson...). Volfsabre stays gold.
+
+**Input channels.** New Routing → Input selector: Stereo / Mono: in 1 /
+Mono: in 2. A mic or DI on one interface input now feeds both sides.
+
+**Standalone and ASIO.**
+- On first launch it opens your hardware ASIO interface (inputs 1-2,
+  outputs 1-2). Virtual and generic drivers (ASIO4ALL, FlexASIO, ASIO Link,
+  DAW drivers) are skipped; if no hardware driver opens, it uses Windows Audio.
+- The input is live by default (it used to start muted).
+- If the device cannot open (driver busy in a DAW, interface unplugged), the
+  app says so and opens Audio/MIDI Settings.
+
+**Icon.** New gold icon, built into the exe, window and taskbar (no
+post-build patching). The installer uses it too.
+
+**Installer.** Shows and lets you change both install locations: the
+standalone/docs folder and the VST3 folder. The finish page shows where
+everything went.
+
+## 0.3.0 — Volfsabre + sonic and visual overhaul
+
+**Volfsabre** (from the VolfX project) is now part of Aether NAM: an FET
+mastering compressor with its own pop-out window (gold faceplate, GR VU,
+1176-style ratio buttons, LUFS readout). Header button **VOLFSABRE** opens it;
+it stays a single plugin, its `vs_*` parameters are automatable and saved with
+the session, and the window remembers whether it was open.
+
+- **Position:** Post (master bus, last stage) or Pre (compress into the amp).
+- Input / Output, Attack 20 us-200 ms, Release 20 ms-2.5 s (program-dependent
+  second stage), Ratio 4/8/12/20/All, Nuke, SC HPF, Mix (parallel), Delta,
+  IC Balanced / UTM Transformer input, FET Comp / Amp A / Amp B, Stereo /
+  Dual Mono / M-S, 1x/2x/4x oversampling (constant latency).
+- Fixed from VolfX (which did not compile as shipped): detector coefficients
+  made Attack and Release do nothing (0.65 ms / 1.7 ms whatever the knobs
+  said); the Delta dry delay depended on the host block size (+3 to +4.5 dB
+  instead of a null); UTM was +4.9 dB louder than IC; the input smoother
+  advanced twice per sample.
+
+**Sound fixes in Aether NAM**
+
+- NAM oversampler ran truncated kernels (63/127/255 taps of 65/129/257-tap
+  designs): now symmetric, exactly 32 samples latency, flat to 20 kHz.
+- Dry path is delayed by the wet latency (oversampling, tape, GPU): Mix and
+  Delta now null (-87 to -92 dB) instead of comb-filtering.
+- Reported latency with tape on is correct from the first block.
+- Tape: wow drift no longer steps (clicked every ~8 s); richer wow/flutter
+  (two capstan tones + band-limited jitter); hiss is pink-shaped and the Hiss
+  knob is the true RMS level; whole-sample tape delays for exact alignment.
+- Block-rate steps removed from calibration morph, IR mix and IR presence.
+
+**New UI:** signal-flow strip (click a stage to open it), one page per stage,
+embedded fonts, scalable layout, gold logo and Volfsabre styling.
+
+**Tests:** `-DAETHERNAM_BUILD_TESTS=ON` builds `AetherNamTests.exe` (latency,
+null, ballistics, level, THD, stability, hiss level; `--snapshot <dir>`
+renders the UI to PNG). pluginval strictness 5 passes.
+
+**Tape version (built on 0.2.0):** merges a `.nam` Neural Amp Modeler profile with real tape-machine controls (ips speed, NAB/IEC pre/de-emphasis around the model, bias, wow/flutter, wear, azimuth, crosstalk, hiss, 3-way Clean/Nominal/Hot calibration). The NAM sits inside the tape chain (pre-emphasis -> NAM -> de-emphasis/head bump) so the model behaves like the magnetic medium.

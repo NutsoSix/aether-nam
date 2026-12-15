@@ -1,0 +1,52 @@
+# Aether NAM Tape
+
+A Windows audio effect (VST3, CLAP and a standalone app with ASIO) that runs
+[Neural Amp Modeler](https://github.com/sdatkinson/NeuralAmpModelerCore) captures
+inside a full analog-style chain: studio preamps, tape machine, cabinet IR,
+S-50 / ASR-10 sampler colour, converter models and the Volfsabre FET compressor.
+Made for vocals, drums, bass, guitars, buses and whole mixes.
+
+![Aether NAM](docs/screenshot.png)
+
+## Download
+
+Get **AetherNam-0.6.0-Windows-Setup.exe** from the
+[latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
+It installs the VST3 (folder of your choice) and the standalone app. A portable
+zip and the full source are on the same page.
+
+Requirements: Windows 10/11 x64, a CPU with AVX2.
+
+## New in 0.6.0
+
+- **GPU WaveNet**: WaveNet captures (A1 standard / lite / feather / nano, most
+  custom WaveNets) and LSTM captures run on the graphics card, each one checked
+  against the CPU result before it plays.
+- **Small GPUs**: 256 MB is enough, so 400 / 512 MB cards and integrated Radeon /
+  Intel graphics qualify. On a 512 MB Ryzen laptop iGPU a WaveNet A1 standard
+  takes 1.0 ms per 512-sample block.
+- **JSON models**: NAM-format `.json`, AIDA-X / RTNeural and GuitarML models
+  (LSTM and GRU).
+- **Eco CPU**: fast tanh, a WaveNet A1 standard drops from 19.6% to 5.1% of a core
+  (difference about -61 dB).
+
+Full history: [CHANGELOG.md](CHANGELOG.md).
+
+## What's inside
+
+- NAM engine: `.nam`, `.json` and `.wav` linear models, 3-capture morph, up to
+  3 bands, 2x / 4x / 8x oversampling, Multi-core, GPU, Eco CPU.
+- 13 studio console / mic preamps with their own faceplate skins.
+- Tape machine (speed, NAB/IEC, bias, wow & flutter, wear, azimuth, hiss).
+- Zero-latency cabinet IR stage.
+- S-50 and ASR-10 sampler engines with full faceplate views.
+- Volfsabre: gold FET mastering compressor in its own window.
+
+![S-50 page](docs/s50_page.png)
+
+## License
+
+GNU Affero General Public License v3 ([LICENSE](LICENSE)); built with JUCE under
+its AGPLv3 option. The complete source of each release is attached to the release
+as `AetherNam-<version>-source.zip` (build instructions in its `BUILD.md`).
+Third-party components: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
