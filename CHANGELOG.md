@@ -1,5 +1,28 @@
 # Aether NAM changelog
 
+## 0.7.0 — gain staging, NAM Manager, ONYX and ARGENT DS, VolfSabre merge
+
+- **True Input** (`trueInput`): level of the whole input, dry path included, first in
+  the chain. Auto-gain never undoes it.
+- **Preamp gain** (`preampDb`) is now separate from the **NAM drive** (`inputDb`, same
+  ID as the old Drive, now after the preamp). Old sessions with a preamp have their
+  Drive value moved to Preamp gain, so they sound the same.
+- **Band drive** (`bandDrive1..3`): a Drive knob on each band's NAM input. Auto-gain
+  cancels preamp gain, NAM drive and every band drive.
+- **NAM Manager**: library folders, automatic left / right / stereo-pair / mono sorting
+  from file names and Left/Right folders, capture levels from -6 / 0dB / +6 marks,
+  Load to band (L to channel 1, R to channel 2), Organize files with Undo, smart
+  partner loading with Link L+R, drag-and-drop onto capture slots.
+- **ONYX** (`ox_*`): stereo bus compressor in the style of the Dramastic Obsidian.
+  Zero latency.
+- **ARGENT DS** (`ag_*`): mastering compressor / limiter / de-esser in the style of the
+  Weiss DS1, look-ahead 0-5 ms (reported as latency), Average release.
+- The Volfsabre tab is now **Comps** (VOLFSABRE / ONYX / ARGENT DS).
+- **Volfsabre gets the standalone VolfSabre's features**: Steroids ratio, stereo link
+  (`vs_link`), drive (`vs_drive`), H2 / H3 trims (`vs_h2`, `vs_h3`) and seven DAC
+  reconstruction filters (`vs_dac`, +31 samples latency when on). Defaults keep the
+  old sound and latency.
+
 ## 0.6.1 — GPU GRU, knob-conditioned models, faster GPU RNNs
 
 - **GRU models on the GPU.** AIDA-X / RTNeural and GuitarML GRU models (both gate

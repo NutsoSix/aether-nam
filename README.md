@@ -3,19 +3,46 @@
 A Windows audio effect (VST3, CLAP and a standalone app with ASIO) that runs
 [Neural Amp Modeler](https://github.com/sdatkinson/NeuralAmpModelerCore) captures
 inside a full analog-style chain: studio preamps, tape machine, cabinet IR,
-S-50 / ASR-10 sampler colour, converter models and the Volfsabre FET compressor.
+S-50 / ASR-10 sampler colour, converter models and three compressors (Volfsabre FET,
+ONYX bus, ARGENT DS mastering).
 Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ![Aether NAM](docs/screenshot.png)
 
 ## Download
 
-Get **AetherNam-0.6.1-Windows-Setup.exe** from the
+Get **AetherNam-0.7.0-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice) and the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
+
+## New in 0.7.0
+
+- **Gain staging**: **True Input** sets the level of the whole input (dry path too,
+  never touched by Auto-gain). The input preamp has its own **Preamp gain**,
+  separate from the **NAM drive**, and every band has its own **Drive** knob on its
+  NAM input. Auto-gain cancels the preamp, NAM and band drives, so they change tone,
+  not level. Old sessions sound the same.
+- **NAM Manager**: add your model folders once; files are sorted into stereo pairs,
+  left only, right only and mono from their names (`L`, `Left`, `R`, `Right`, ...,
+  or Left/Right folders) and capture marks (`-6`, `0dB`, `+6`). **Load to band** puts
+  left files on channel 1 and right files on channel 2, each in its capture slot.
+  **Organize files** moves them into tidy folders, with **Undo**. With Link L+R on, a
+  left file brings its right partner; .nam files can be dropped on the capture slots.
+- **ONYX**: a stereo bus compressor in the style of the Dramastic Obsidian (peak/RMS,
+  feed-forward/feedback, sidechain HPF, Mid-Side, Colour, auto release and make-up).
+- **ARGENT DS**: mastering dynamics in the style of the Weiss DS1 (compressor,
+  limiter, wide and split-band de-esser, look-ahead, Average release, sidechain EQ).
+- **Volfsabre** gets the features of the standalone VolfSabre: Steroids ratio, stereo
+  link, drive, H2/H3 harmonic trims and seven DAC reconstruction filters.
+
+![Comps page](docs/comps_ONYX.png)
+![NAM Manager](docs/nam_manager.png)
+
+ONYX and ARGENT DS are house names; the products they are styled after belong to
+their makers, who have nothing to do with this project.
 
 ## New in 0.6.1
 
