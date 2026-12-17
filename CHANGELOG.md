@@ -1,5 +1,38 @@
 # Aether NAM changelog
 
+## 0.8.0 — MASTER METER, AURUM 67 vari-mu limiter
+
+- **MASTER METER** (header switch **METER**): a loudness and peak meter for mastering
+  that follows the standards. It uses ITU-R BS.1770-4 K-weighting at any sample rate
+  and measures Momentary (400 ms), Short-term (3 s) and gated Integrated loudness
+  (EBU R128 / Tech 3341), plus Loudness Range (Tech 3342), PLR, PSR and max values.
+  True peak is 4x oversampled (2x at 88.2/96 kHz), with a hold per channel. The
+  bars also show sample peak and 300 ms RMS. A bottom strip has phase correlation,
+  balance and M/S width.
+- **Fine trace**: 10 ms resolution with 10 s / 30 s / 1 min / 5 min / 15 min windows.
+  It shows the momentary band, the short-term line, the running integrated value and
+  a +-1 LU target band. A true-peak lane shows the ceiling and the overs. *Show
+  input* overlays the input's short-term loudness, and IN > OUT shows the gain of
+  the chain. The history keeps running while the editor is closed.
+- **Delivery targets**: Streaming -14 / -1 dBTP, Apple Music -16, EBU R128 -23,
+  ATSC A/85 -24 / -2, Podcast -16, Club/CD -9 / -0.3, Film -27 / -2. Readouts can
+  be in LUFS or in LU relative to the target. Overs are counted against the ceiling.
+  **Reset on play** and **Only while playing** follow the host transport. The meter
+  settings are saved with the session.
+- Verified against the EBU Tech 3341 test signals (cases 1-4: -23.0 +-0.03 LU) and
+  the Tech 3342 signals (LRA 5 / 10 / 20 LU) at 44.1, 48 and 96 kHz, plus true peak.
+- **AURUM 67** (`au_*`, Comps sub-tab 6): a twin vari-mu tube limiter in the style
+  of the 670. The gain cell is the solved feedback loop of a remote-cutoff tube: it
+  starts softly, and the ratio keeps rising with level. **Bias** runs from soft to
+  firm. It has the six classic **Time Constants**, including the program-dependent
+  positions 5 (2 s / 10 s) and 6 (0.3 s / 10 s / 25 s). **AGC** is Left/Right (with
+  Link) or Lat/Vert (sum/difference). **Tube** colour grows with gain reduction, and
+  **Iron** saturates the lows in the transformers. There are also Input drive,
+  Threshold, Output, Mix and a sidechain HPF. Twin backlit VU meters with true VU
+  ballistics show GR or output VU, next to a fine GR trace (one point per 64
+  samples) and the live transfer curve. Zero latency, Pre or Post, placed after
+  ONYX and before ARGENT DS.
+- The flow strip fits 14+ stages without cutting off their names.
 ## 0.7.1 — NAM Manager memory, GNARLY, ANALOGX HOST
 
 - **NAM Manager remembers its library.** The scan is saved to

@@ -3,20 +3,41 @@
 A Windows audio effect (VST3, CLAP and a standalone app with ASIO) that runs
 [Neural Amp Modeler](https://github.com/sdatkinson/NeuralAmpModelerCore) captures
 inside a full analog-style chain: studio preamps, tape machine, cabinet IR,
-S-50 / ASR-10 sampler colour, converter models, three compressors (Volfsabre FET,
-ONYX bus, ARGENT DS mastering), the GNARLY resonant filter and a VST3 host slot.
+S-50 / ASR-10 sampler colour, converter models, four compressors (Volfsabre FET,
+ONYX bus, AURUM 67 vari-mu, ARGENT DS mastering), the GNARLY resonant filter,
+a VST3 host slot and a master-grade loudness meter.
 Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ![Aether NAM](docs/screenshot.png)
 
 ## Download
 
-Get **AetherNam-0.7.1-Windows-Setup.exe** from the
+Get **AetherNam-0.8.0-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice) and the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
+
+## New in 0.8.0
+
+- **MASTER METER** (the METER button in the header): a loudness and peak meter for
+  mastering, to ITU-R BS.1770-4 / EBU R128. It shows Momentary, Short-term and gated
+  Integrated loudness, Loudness Range, 4x true peak with holds, PLR / PSR, sample
+  peak, RMS, phase correlation, balance and width. A **fine trace** at 10 ms
+  resolution covers windows from 10 s to 15 min, with a target band, a true-peak lane
+  with your ceiling, and an input overlay to compare In / Out. Delivery targets:
+  Streaming -14, Apple -16, EBU -23, ATSC -24, Podcast, Club/CD, Film. Readouts in
+  LUFS or LU, plus reset on play and only while playing. Checked against the EBU
+  Tech 3341 / 3342 test signals at 44.1, 48 and 96 kHz.
+- **AURUM 67**: a twin vari-mu tube limiter in the style of the 670. Compression
+  starts softly and the ratio grows with level, with Bias from soft to firm. It has
+  the six classic time constants, including the program-dependent 5 and 6,
+  Left/Right or Lat/Vert, and Tube and Iron colour that grows with the reduction.
+  Twin VU meters with real VU ballistics, a fine GR trace and the live transfer curve.
+
+![MASTER METER](docs/master_meter.png)
+![AURUM 67](docs/comps_AURUM67.png)
 
 ## New in 0.7.1
 
