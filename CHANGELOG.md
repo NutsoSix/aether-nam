@@ -1,5 +1,28 @@
 # Aether NAM changelog
 
+## 0.7.1 — NAM Manager memory, GNARLY, ANALOGX HOST
+
+- **NAM Manager remembers its library.** The scan is saved to
+  `%APPDATA%\Aether NAM Tape\NAM Manager Library.json` and shown at once next time,
+  with no rescan. Add folder scans only the new folder, Remove folder forgets its
+  files without scanning, Organize keeps the list in step. Rescan is only needed when
+  you add, move or delete model files yourself.
+- **GNARLY** (`gn_*`): the Gnarly3 drive (-24..+24 dB) into a resonant 12 dB/oct
+  low-pass (Q 0.7..50), as a Comps sub-tab with a live response curve. Position
+  **Post** (master bus, before the compressors) or **Pre** (last stage before the
+  amp), plus Mix and Output. Zero latency; off by default.
+- **ANALOGX HOST** (`ax_*`): hosts a VST3 plugin inside Aether, made for **AnalogX
+  Genesis** so its `.gen` profiles play in Aether's chain (Genesis plays them; Aether
+  does not read `.gen` files). One click loads Genesis and opens its window; the
+  plugin and its settings are saved with the session. Position Post / Pre, Mix (dry
+  lined up with the plugin's latency) and Output.
+  - **Own CPU core** (default on): the hosted plugin runs on its own real-time thread,
+    in parallel with Aether's NAM models. Adds a fixed 2 x frame of latency (frame
+    64 / 128 / 256 / 512 samples, default 128 = 5.3 ms at 48 kHz), reported to the
+    DAW. Late frames are counted in the panel.
+  - Genesis' own GPU mode needs the GPU Audio SDK; Aether cannot change that. Own CPU
+    core is the speed-up Aether can give it.
+
 ## 0.7.0 — gain staging, NAM Manager, ONYX and ARGENT DS, VolfSabre merge
 
 - **True Input** (`trueInput`): level of the whole input, dry path included, first in

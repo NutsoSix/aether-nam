@@ -3,20 +3,41 @@
 A Windows audio effect (VST3, CLAP and a standalone app with ASIO) that runs
 [Neural Amp Modeler](https://github.com/sdatkinson/NeuralAmpModelerCore) captures
 inside a full analog-style chain: studio preamps, tape machine, cabinet IR,
-S-50 / ASR-10 sampler colour, converter models and three compressors (Volfsabre FET,
-ONYX bus, ARGENT DS mastering).
+S-50 / ASR-10 sampler colour, converter models, three compressors (Volfsabre FET,
+ONYX bus, ARGENT DS mastering), the GNARLY resonant filter and a VST3 host slot.
 Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ![Aether NAM](docs/screenshot.png)
 
 ## Download
 
-Get **AetherNam-0.7.0-Windows-Setup.exe** from the
+Get **AetherNam-0.7.1-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice) and the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
+
+## New in 0.7.1
+
+- **NAM Manager remembers your library**: the scan is saved, so the list is there
+  at once next time, with no rescan. Adding a folder scans only that folder;
+  removing one just forgets its files. Rescan only when you change files yourself.
+- **GNARLY**: a drive into a resonant 12 dB/oct low-pass (from the Gnarly3 plugin),
+  with a live response curve. Put it **Post** (master bus, before the compressors) or
+  **Pre** (last stage before the amp). Mix and Output included.
+- **ANALOGX HOST**: hosts a VST3 plugin inside Aether's chain, made for
+  **AnalogX Genesis**, so its own profiles play inside Aether. One click loads it and
+  opens its window; the plugin and its settings are saved with your session.
+  **Own CPU core** (on by default) runs the hosted plugin on its own real-time thread,
+  in parallel with Aether's NAM models, for a fixed, reported latency of 2 x frame
+  (128 samples by default = 5.3 ms at 48 kHz). Pre or Post, Mix and Output.
+
+![GNARLY](docs/comps_GNARLY.png)
+![ANALOGX HOST](docs/comps_ANALOGX.png)
+
+AnalogX Genesis is a separate product of its maker, sold and licensed by them; Aether
+NAM only loads the plugin you have installed and does not read its profile files.
 
 ## New in 0.7.0
 
