@@ -5,20 +5,36 @@ A Windows audio effect (VST3, CLAP and a standalone app with ASIO) that runs
 inside a full analog-style chain: studio preamps, tape machine, cabinet IR,
 S-50 / ASR-10 sampler colour, converter models, four compressors (Volfsabre FET,
 ONYX bus, AURUM 67 vari-mu, ARGENT DS mastering), the GNARLY resonant filter,
-a VST3 host slot and a master-grade loudness meter.
+a VST3 host slot, the COBALT 120 mastering EQ and a master-grade loudness meter.
 Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ![Aether NAM](docs/screenshot.png)
 
 ## Download
 
-Get **AetherNam-0.8.0-Windows-Setup.exe** from the
+Get **AetherNam-0.9.0-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice) and the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
 
+## New in 0.9.0
+
+- **COBALT 120** (the EQ button in the header): a dual-channel, five-band mastering
+  equalizer in the style of the high-voltage-rail German mastering parametrics. Bands
+  LF / LMF / MF / HMF / HF cover 10 Hz - 24 kHz with +-20 dB gain, and a **1/4** switch
+  gives +-5 dB for fine moves. Each band is **Constant Q** (0.6 - 15) or **Proportional
+  Q** (0.08 - 5.8, where the gain range follows the width). Stereo, Dual L/R or
+  **Mid/Side**, 41 detents, level-matched **Auto Bypass**, and an Analog option. The
+  bells follow their analog curves within 0.15 dB up to Nyquist with zero latency, so
+  the air band doesn't cramp at 44.1 kHz. Drag the nodes on the response curve, with an
+  optional output spectrum.
+- **MASTER METER pop-out**: POP OUT puts the meter in its own always-on-top window, so
+  it stays in view while you work on the other pages. DOCK puts it back.
+
+![COBALT 120](docs/cobalt_eq.png)
+![MASTER METER window](docs/meter_window.png)
 ## New in 0.8.0
 
 - **MASTER METER** (the METER button in the header): a loudness and peak meter for

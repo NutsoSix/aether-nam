@@ -1,5 +1,34 @@
 # Aether NAM changelog
 
+## 0.9.0 — COBALT 120 mastering EQ, MASTER METER pop-out
+
+- **COBALT 120** (`cq_*`, header switch **EQ**): a dual-channel, five-band mastering
+  equalizer in the style of the high-voltage-rail German mastering parametrics.
+  Bands: LF 10-330 Hz, LMF 33 Hz-1 kHz, MF 128 Hz-4.1 kHz, HMF 310 Hz-10 kHz,
+  HF 760 Hz-24 kHz. Gain is +-20 dB per band, and the **1/4** switch narrows it to
+  +-5 dB for fine moves.
+- Each band can be **Constant Q** (Q 0.6-15; the width stays put whatever the gain)
+  or **Proportional Q** (Q 0.08-5.8). In Proportional Q the gain range follows the
+  width: +-20 dB at the narrowest, +-2.8 dB at the broadest.
+- **Channels**: Stereo (linked), Dual L/R or Mid/Side, with COPY 1 > 2 / 2 > 1.
+  **41 Detents** click gain, frequency and Q into the hardware's 41 steps.
+- **Auto Bypass** switches between the EQ and the dry signal every *Interval*.
+  **Level match** brings the dry signal to the EQ's K-weighted loudness, so louder
+  never fools you.
+- **Analog**: the unit's own 10 Hz low end, a little component tolerance between the
+  channels, and 120 V-rail headroom (clean to about +8.5 dBFS, then a soft limit).
+- **Analog-matched bells, zero latency**: every band follows its analog curve within
+  0.15 dB up to Nyquist (a standard bilinear bell is up to 2.5 dB off up there). There
+  is no high-frequency cramping, even at 44.1 kHz.
+- **Response view**: the exact curve of each channel. Drag a node to set frequency and
+  gain, Shift for fine moves, mouse wheel for Q, double-click for 0 dB. There is an
+  optional output spectrum and a +-12 / +-24 dB scale. Position: Post before the comps,
+  Post after them, or Pre into the amp.
+- **MASTER METER pop-out**: **POP OUT** puts the meter in its own window, which stays on
+  top so you can watch it while you work on the console, EQ or comps. **DOCK** (or
+  closing the window) puts it back. While it is out, the METER button brings it to the
+  front, and it reopens with the plugin window.
+
 ## 0.8.0 — MASTER METER, AURUM 67 vari-mu limiter
 
 - **MASTER METER** (header switch **METER**): a loudness and peak meter for mastering
