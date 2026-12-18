@@ -1,5 +1,110 @@
 # Aether NAM changelog
 
+## 0.12.0 — Session Console, DRIVE MORPH, GENRE ASSIST
+
+### The SESSION bar (under every view)
+- **A B C D rig snapshots**: each stores the whole console: every stage, routing,
+  macros, the loaded NAM captures and the cab IR. The live console is the active
+  snapshot. Clicking another one stores the current rig first, then recalls the
+  other with a 12 ms fade, a 45 ms hold and a 12 ms fade back, so there is no click.
+  An empty snapshot starts as a copy. SLOTS copies or clears snapshots. Snapshots
+  are saved with the session.
+  - True Input, the compare tools and how the models run (GPU / Eco / Multi-core /
+    role) belong to the session, not to a rig.
+  - The hosted AnalogX plugin's own state is not part of a snapshot.
+- **MATCH**: plays every snapshot at the loudness of the quietest one. For each
+  snapshot it measures what the whole chain does to BS.1770 K-weighted loudness
+  (output minus input) while that snapshot plays. That keeps the comparison fair
+  when the song moves on between two snapshots. It only ever turns down.
+  Measured: a rig 6 dB louder is trimmed by 5.99 dB, and A and B play within
+  0.12 dB of each other.
+- **DELTA ALL**: the output minus the dry input, delayed by the plugin's reported
+  latency. You hear only what the whole chain adds or removes: EQs, comps, RACK,
+  tape, NAM, sampler and converter. It is exact to the reported latency (test:
+  -300 dB error).
+- **AUTO 0 VU**: listens until it has heard 3 s of programme (blocks quieter than
+  -60 dBFS RMS do not count), then sets True Input so the input sits at -18 dBFS
+  RMS (0 VU). Every preamp, NAM capture and RACK unit is calibrated for that
+  level. It gives up after 20 s of silence.
+- **Macros**:
+  - **IRON**: preamp gain +12 dB, NAM drive +9 dB and tape drive +9 dB together.
+    Auto-Gain takes the added gain back out (level within 0.2 dB).
+  - **GLUE**: lowers the thresholds of CHROME 25, AURUM 67, ONYX and TUNGSTEN by up
+    to 12 dB (only the units that are on do anything).
+  - **MOJO**: moves toward full tape depth, more tape saturation, supply sag and
+    half the sampler morph. It never takes colour away from your settings.
+
+### DRIVE MORPH (MORPH switch and knob on the SESSION bar)
+One knob for the operating point of the whole chain, for any model type.
+0 % = open, 50 % = the calibrated sweet spot (your gain as set), 100 % = molten.
+
+| Stage | 0 % | 50 % | 100 % |
+|---|---|---|---|
+| Clean / Nominal / Hot crossfade | Clean | Nominal | Hot |
+| Model knob (knob-conditioned models, 20 ms) | 0 % | 50 % | 100 % |
+| Preamp / NAM drive | -3 dB | 0 dB | +12 dB |
+| Bias memory (sag) depth | 0 % | 35 % | 90 % |
+| Bias recovery | 40 ms | 120 ms | 260 ms |
+| Tape saturation | 10 % | 40 % | 85 % |
+
+- **How it reads the loaded files** (the button under MORPH shows the result; click
+  it to force a profile):
+  - a Nominal + Clean or Hot pair = **3-capture**
+  - `"input_size": 2` = **knob model**
+  - only `.wav` = **linear**
+  - NAM metadata `gear_type: "studio"`, or a file name with comp / limit / tape /
+    bus / LA-2A / 1176... = **outboard**
+- **How each profile pushes**:
+  - **Single capture**: above 65 % the bias memory shifts asymmetrically and the
+    emphasis eases off, so the top compresses instead of fizzing.
+  - **Linear**, and **no model loaded**: the push goes to the preamp and the tape.
+  - **Outboard**: stops at +6 dB.
+- **Make-up**: the added gain is trimmed by -0.7x. On top of that, the **loudness
+  lock** (on by default) learns the chain's K-weighted loudness at 50 % and holds
+  it as you morph. Measured at 100 %: within 0.44 dB of the sweet spot, with the
+  harmonics 51 dB up.
+
+### GENRE ASSIST (the ASSIST view)
+A transparent, deterministic mastering assistant that sets the console's real knobs.
+
+- **LEARN** listens to 8 s of programme and judges the loud part (blocks within 8 dB
+  of the loudest). It measures:
+  - 5-band balance (SUB, LOW, MID, PRESENCE, AIR, per octave relative to pink noise)
+  - loudness, RMS, peak and PLR
+  - width, low-end mono (Side/Mid below 120 Hz) and correlation
+- Pick a **genre**:
+  - West Coast / Boom Bap Hip-Hop
+  - Trance / EDM
+  - Classic Rock / Grunge
+  - Pop / Vocal
+  - Acoustic / Jazz
+  - Tape / Lo-Fi
+- Pick a **delivery target**: -14 / -11 / -9 / -16 LUFS.
+- **APPLY** sets the console:
+  - True Input to 0 VU.
+  - COBALT 120 in Mid/Side, toward the genre balance: 60 % of the difference, at
+    most ±4 dB a band. The Sides get a sub cut when the low end is not mono, and
+    air for EDM.
+  - One RACK unit for the genre's dynamics: GARNET (hip-hop), CHROME 25 with THRUST
+    (EDM), CHROME 25 slow attack (pop), OPAL (rock, jazz), MERCURY Bus (lo-fi).
+  - DRIVE MORPH, tape (rock: 15 ips NAB; lo-fi: 7.5 ips with wow and flutter).
+  - ARGENT DS as the final limiter.
+- It then **measures the result three times**. Passes 1 and 2 correct the
+  compressor threshold to the target gain reduction (spilling into the unit's 0 VU
+  calibration when the threshold runs out of range) and the limiter gain to the
+  target. Pass 3 corrects the loudness alone. Test: -13.8 LUFS for a -14 target,
+  1.03 dB of reduction for a 1.0 dB target.
+- **Every move is listed** (from → to, with the parameter name). The knobs stay
+  normal knobs. **AMOUNT** scales every move back toward where the knobs were;
+  switches follow at any amount above 0 %. **REVERT** puts everything back.
+- The genre balances, PLR windows and flavours are **house estimates**: no standard
+  exists for them.
+
+### Other
+- The editor is 44 px taller for the SESSION bar. The header has a sixth view
+  button, ASSIST.
+- Tests: 444 ok. pluginval strictness 5: SUCCESS.
+
 ## 0.11.0 — state-space EQs, QUARTZ / BASALT / PLATINUM / BRASS, the compressor RACK, SCARLET, TUNGSTEN (includes the unreleased 0.10.0)
 
 ### Every EQ is a state-space circuit now

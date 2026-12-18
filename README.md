@@ -6,20 +6,41 @@ inside a full analog-style chain: studio preamps, tape machine, cabinet IR,
 S-50 / ASR-10 sampler colour, converter models, ten compressors (Volfsabre FET,
 ONYX bus, AURUM 67 vari-mu, TUNGSTEN tube, ARGENT DS mastering and the RACK: FET,
 opto, diode bridge, PWM and VCA), the GNARLY resonant filter, a VST3 host slot,
-six state-space mastering EQs and a master-grade loudness meter.
+six state-space mastering EQs, a master-grade loudness meter, a Session Console
+(A-D rig snapshots, loudness-matched compare, whole-chain delta), DRIVE MORPH and
+GENRE ASSIST.
 Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ![Aether NAM](docs/screenshot.png)
 
 ## Download
 
-Get **AetherNam-0.11.0-Windows-Setup.exe** from the
+Get **AetherNam-0.12.0-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice) and the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
 
+## New in 0.12.0
+
+- **SESSION bar** under every view:
+  - **A B C D** snapshots of the whole console (stages, routing, models, IR), recalled
+    without a click.
+  - **MATCH** plays every snapshot at the same K-weighted loudness, so louder never wins.
+  - **DELTA ALL** lets you hear only what the whole chain adds.
+  - **AUTO 0 VU** sets True Input so the input sits at -18 dBFS RMS.
+  - **IRON / GLUE / MOJO** macros.
+- **DRIVE MORPH**: one knob moves the operating point of the whole chain (Clean / Nominal
+  / Hot crossfade, model knob, drive, bias memory, tape) for any model type, with a
+  loudness lock that holds the level.
+- **GENRE ASSIST** (the ASSIST button): listens to 8 s of the song, then sets the real
+  knobs (COBALT 120 in M/S, a RACK compressor, DRIVE MORPH, tape, the ARGENT DS limiter)
+  toward a genre and delivery target. It measures and corrects the result, and lists every
+  move. AMOUNT scales the moves back; REVERT undoes them.
+
+![GENRE ASSIST](docs/genre_assist.png)
+![Session Console](docs/session_console.png)
 ## New in 0.11.0 (includes 0.10.0)
 
 - **State-space EQs**: every band of every EQ is a small analog circuit (its real
