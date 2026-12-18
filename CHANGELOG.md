@@ -1,5 +1,95 @@
 # Aether NAM changelog
 
+## 0.11.0 — state-space EQs, QUARTZ / BASALT / PLATINUM / BRASS, the compressor RACK, SCARLET, TUNGSTEN (includes the unreleased 0.10.0)
+
+### Every EQ is a state-space circuit now
+- All six equalizers run on one **state-space core**. Each band is a small analog
+  circuit (its real states and poles). It is converted to the digital domain with
+  the matrix exponential and a fit to the analog response, so there is no
+  high-frequency cramping at any sample rate, and zero latency.
+- Passive networks are solved as one circuit, so their bands interact as on the
+  hardware. COBALT 120 and SCARLET moved onto the core and follow their analog
+  curves as before (within 0.002 dB of 0.9.0's matched bells).
+- The **EQ** view now has six tabs:
+  - **COBALT 120** (`cq_*`): the five-band mastering parametric from 0.9.0.
+  - **SCARLET** (`pe_*`): a passive mastering EQ (new in 0.10.0). It has six stages
+    (LF-, LF+, MF-, MF+, HF-, HF+) with 72 switched frequencies and pots on the
+    printed nonlinear scale. Boost and cut work at once on the same band, as in
+    passive designs.
+  - **QUARTZ** (`qz_*`): a stepped mastering EQ. Four bands with 21 interlaced
+    frequencies each (19 Hz - 27 kHz), +-8 dB (0.5 dB steps near zero), bandwidth
+    Shelf or 4-20 dB/oct. The bands add to the programme in parallel.
+  - **BASALT** (`ba_*`): a parallel passive tube EQ. Four bands, each Boost / Out /
+    Cut and Bell / Shelf, with gain 0-20 and bandwidth wide to narrow. The 18 dB/oct
+    high-pass (22-220 Hz) and the low-pass (18 k - 6 k) are passive. Tube make-up
+    and an output transformer follow (switch: Analog). Two bands boosting the same
+    frequency give 20 dB, not 40: one shared node, as in the circuit.
+  - **PLATINUM** (`pt_*`): a reference five-band parametric. 15 Hz - 26 kHz, +-15 dB,
+    Q 0.4-4, and bands 1 and 5 can shelve. Transparent.
+  - **BRASS** (`br_*`): a class-A inductor EQ. It has an 18 dB/oct HPF, a low shelf
+    and a mid bell on inductors, and a 12 kHz shelf. Voice **Classic** (the console
+    iron) or **JR** (the 500-series iron). The inductors shift when driven. The
+    class-A stage and the transformer colour by level (Input drives them).
+- Every EQ has Channels (Stereo / Mid / Side), Position (Pre, Post before / after the
+  comps), Auto Bypass and Level match.
+
+### The compressor RACK (Comps > RACK)
+Five gain-element topologies, each modelled on its hardware class (house names):
+- **TITAN 76** (`ti_*`): a FET peak limiter. Feedback design with a fixed threshold
+  that rises with the ratio. Attack 20-800 us and release 50 ms - 1.1 s (clockwise =
+  faster). Ratios 4 / 8 / 12 / 20:1 and **All** (over-compression). Voice
+  **Blue (rev A)** or **Black (LN)**.
+- **OPAL** (`op_*`): a tube opto compressor. The threshold (+20 .. -40 dBu) is the
+  point of 1 dB reduction. Ratio 2-10:1, attack 0.5-300 ms, release 0.05-10 s.
+  **Fixed** (1 ms / 50 ms), **Manual**, or **Fix/Man**: short peaks recover fast,
+  long passages at the Release setting. The light cell keeps a slight memory.
+- **GARNET** (`ga_*`): a diode-bridge compressor plus limiter.
+  - Compressor: ratio 1.5-6:1 (soft, progressive), attack 3 / 6 ms (slow keeps
+    the lows under 100 Hz out of the detector), and recovery 100 ms - 1.5 s or
+    auto **A1** (100 ms / 2 s) and **A2** (50 ms / 5 s).
+  - Limiter: +4 .. +15 dBu, attack 2 / 4 ms. Stereo link.
+- **MERCURY** (`me_*`): a pulse-width (PWM) compressor. The PWM gain element is linear
+  at any speed, so only **Drive** adds colour. Six house modes: Silk, Open, Crush,
+  Peak, Bus, Shine.
+- **CHROME 25** (`cr_*`): a VCA bus compressor with an RMS detector.
+  - **Old** (feedback, smooth) or **New** (feed-forward, harder); Hard / Med / Soft knee.
+  - **THRUST**: the inverse pink-noise slope before the detector (Loud: -15 dB at
+    20 Hz, +15 dB at 20 kHz), for more punch and less pumping.
+  - **L/R Link** IND, 50-100 %, with HP / LP / BP link filters. **Auto** make-up keeps
+    a +4 dBu programme at +4 dBu.
+- Every RACK unit has the studio workflow tools:
+  - **0 VU calibration** (which dBFS is 0 VU = +4 dBu; default -18 dBFS). Thresholds,
+    knees and colour respond in dBu, as on the hardware.
+  - A **side-chain high-pass** (60-150 Hz), so the kick and bass stop pumping.
+  - **Oversampling** 1x / 2x / 4x around the whole nonlinear unit. The dry path is
+    filtered the same way, so **Mix** (parallel compression) stays aligned.
+  - **Level-matched Auto Bypass**.
+- The units run in series in "catch and glue" order: TITAN catches the peaks,
+  MERCURY, GARNET and OPAL follow, and CHROME glues last. Each can sit Post (master
+  bus) or Pre (into the amp).
+- Feedback detectors are solved implicitly every sample, so even infinite ratios with
+  30 us attacks stay stable.
+
+### TUNGSTEN (Comps > TUNGSTEN, new in 0.10.0)
+- **TUNGSTEN** (`tu_*`): a variable-bias tube mastering compressor.
+  - Two tubes in parallel (remote and sharp cutoff), with Tube Bias Low / Mid / High.
+  - A six-way rectifier (germanium, LED, silicon). Its attack and release come from
+    the published table, 0.1 ms / 20 ms up to 220 ms / 5 s.
+  - An opto peak catcher, side-chain EQ presets, AirBass / Tape Roll-Off output
+    filters, Link and Auto Bypass.
+
+### Measured
+- The engines follow their analog circuits within 0.3 dB.
+- TITAN's release is 52 ms and 1.1 s at the ends (manual: 50 ms .. 1.1 s), and its THD
+  while limiting is 0.31 % (manual: < 0.5 %).
+- GARNET's limiter output moves 0.16 dB for a 10 dB step. Its THD is 0.057 % with no
+  reduction and 0.038 % compressing hard (manual: < 0.075 % / < 0.2 %).
+- 4x oversampling lowers Drive's aliasing by 47 dB.
+- Values that come from no published specification are estimates. They include the
+  stepped units' bandwidth-to-Q maps, BRASS's shelf / mid Q, BASALT's network values,
+  the MERCURY modes, CHROME's Med / Soft knees and THRUST Med, the per-ratio TITAN
+  thresholds, and all distortion amounts.
+
 ## 0.9.0 — COBALT 120 mastering EQ, MASTER METER pop-out
 
 - **COBALT 120** (`cq_*`, header switch **EQ**): a dual-channel, five-band mastering

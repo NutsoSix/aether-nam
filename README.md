@@ -3,22 +3,49 @@
 A Windows audio effect (VST3, CLAP and a standalone app with ASIO) that runs
 [Neural Amp Modeler](https://github.com/sdatkinson/NeuralAmpModelerCore) captures
 inside a full analog-style chain: studio preamps, tape machine, cabinet IR,
-S-50 / ASR-10 sampler colour, converter models, four compressors (Volfsabre FET,
-ONYX bus, AURUM 67 vari-mu, ARGENT DS mastering), the GNARLY resonant filter,
-a VST3 host slot, the COBALT 120 mastering EQ and a master-grade loudness meter.
+S-50 / ASR-10 sampler colour, converter models, ten compressors (Volfsabre FET,
+ONYX bus, AURUM 67 vari-mu, TUNGSTEN tube, ARGENT DS mastering and the RACK: FET,
+opto, diode bridge, PWM and VCA), the GNARLY resonant filter, a VST3 host slot,
+six state-space mastering EQs and a master-grade loudness meter.
 Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ![Aether NAM](docs/screenshot.png)
 
 ## Download
 
-Get **AetherNam-0.9.0-Windows-Setup.exe** from the
+Get **AetherNam-0.11.0-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice) and the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
 
+## New in 0.11.0 (includes 0.10.0)
+
+- **State-space EQs**: every band of every EQ is a small analog circuit (its real
+  states and poles), converted to digital without high-frequency cramping and with zero
+  latency. Passive networks are solved as one circuit, so their bands interact as on the
+  hardware.
+- **Six EQs** on the EQ button: COBALT 120, **SCARLET** (passive, boost and cut at once),
+  **QUARTZ** (stepped, 4 x 21 frequencies, parallel bands), **BASALT** (parallel passive
+  tube network with passive filters), **PLATINUM** (reference five-band parametric) and
+  **BRASS** (class-A inductor EQ, Classic or JR iron).
+- **Compressor RACK** (Comps > RACK): **TITAN 76** (FET), **OPAL** (opto), **GARNET**
+  (diode-bridge compressor + limiter, auto recovery), **MERCURY** (PWM, six modes, Drive)
+  and **CHROME 25** (VCA: Old / New, THRUST, variable link, auto gain). They run in series
+  in "catch and glue" order.
+- Every RACK unit has **0 VU calibration** (default -18 dBFS = +4 dBu), a **side-chain
+  high-pass** (60-150 Hz), **1x / 2x / 4x oversampling** with an aligned dry path,
+  **Mix** and a **level-matched Auto Bypass**.
+- **TUNGSTEN**: a variable-bias tube mastering compressor with six rectifiers, tube bias
+  and an opto peak catcher.
+- Checked against the hardware manuals: release times, limiter flatness and distortion
+  specs (see the CHANGELOG). Values with no published spec are marked as estimates there.
+
+![QUARTZ](docs/eq_quartz.png)
+![BASALT](docs/eq_basalt.png)
+![RACK: CHROME 25](docs/rack_chrome25.png)
+![RACK: GARNET](docs/rack_garnet.png)
 ## New in 0.9.0
 
 - **COBALT 120** (the EQ button in the header): a dual-channel, five-band mastering
