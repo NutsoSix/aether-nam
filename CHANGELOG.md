@@ -1,5 +1,41 @@
 # Aether NAM changelog
 
+## 0.13.0 — FMX STEMDRIVE
+
+The FMX StemDrive console (FMX Host merged into StemDrive Console) is now one
+stage of Aether's chain. The new **STEMS** view (7th view button) holds it;
+the flow strip shows it as **STEMS**.
+
+- **What it is**: the whole FMX StemDrive 0.1.0 console. It splits the signal
+  into up to 16 stems (the built-in StemDrive Split 14 / Drums 6, or a separator
+  plugin such as LALAL.AI or Acon Remix). Every stem gets its own channel with
+  **Gain 0..+65 dB** and Drive (Clean / Classic / Asymmetric / Hard, Blend, HPF),
+  stem-to-stem Push / Duck keys, and a VST3 or Flow `.fmx` effect Space as its
+  insert. There is also a master insert. **OPEN CONSOLE** shows it in its own
+  window.
+- **Gain 0 dB is unity**: the line level a NAM capture expects. In Pre the stems
+  reach Aether's preamp and NAM models at the right level. Turn a stem's Gain up
+  for the hot, saturated console sound.
+- **Position**:
+  - **Pre** (default): the first stage. The stems console feeds the EQs, the
+    comps, the preamp and the NAM models, like a console driving the rack.
+  - **Post**: right after the amp (NAM, tape, cab, converter), into the bus EQs,
+    the bus comps and the limiter.
+- **Mix**: dry / console blend. The dry path is delayed by the console's latency,
+  so the two stay in time. **Output**: -24..+12 dB after the console.
+- **Off is a true bypass**: the console does not run and adds no latency. When it
+  is on, its latency (separator plugins, oversampled inserts) is added to what
+  Aether reports to the DAW.
+- The console's state (separator, channels, Spaces, inserts) is saved with the
+  session. Like the AnalogX plugin, it is not part of the A-D snapshots; the
+  STEMS parameters (On, Position, Mix, Output) are.
+- Aether NAM is an audio effect, so FMX **instrument** Spaces get no MIDI here.
+  Effect Spaces work as in FMX StemDrive.
+- New parameters: `sd_on`, `sd_position`, `sd_mix`, `sd_output`.
+- Tests: 11 new checks: true bypass, position, near-unity level through one
+  channel, Output, Mix 0 = dry delayed by the latency, mono bus, StemDrive Split
+  (14 channels), latency reported, session restore, processBlock in Pre and Post.
+
 ## 0.12.0 — Session Console, DRIVE MORPH, GENRE ASSIST
 
 ### The SESSION bar (under every view)

@@ -8,20 +8,37 @@ ONYX bus, AURUM 67 vari-mu, TUNGSTEN tube, ARGENT DS mastering and the RACK: FET
 opto, diode bridge, PWM and VCA), the GNARLY resonant filter, a VST3 host slot,
 six state-space mastering EQs, a master-grade loudness meter, a Session Console
 (A-D rig snapshots, loudness-matched compare, whole-chain delta), DRIVE MORPH and
-GENRE ASSIST.
+GENRE ASSIST, and FMX STEMDRIVE (a stem-splitting console with Flow `.fmx` Spaces as a stage).
 Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ![Aether NAM](docs/screenshot.png)
 
 ## Download
 
-Get **AetherNam-0.12.0-Windows-Setup.exe** from the
+Get **AetherNam-0.13.0-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice) and the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
 
+## New in 0.13.0
+
+- **FMX STEMDRIVE** (the STEMS view): the FMX StemDrive console as one stage of the chain.
+  - It splits the signal into up to 16 stems: the built-in StemDrive Split (14) or
+    Drums (6), or a separator plugin.
+  - Each stem gets **Gain 0..+65 dB** (0 dB = the level a NAM capture expects), Drive and
+    an SSL-style strip.
+  - Each stem gets a Flow `.fmx` Space or a VST3 as its insert. There is also a master
+    insert.
+- **Pre** (default) puts it first, so the stems console feeds the EQs, comps, preamp and
+  NAM models. **Post** puts it right after the amp.
+- **Mix** has a latency-aligned dry path, and **Output** runs -24..+12 dB. **OPEN CONSOLE**
+  shows the console in its own window.
+- Off is a true bypass: no CPU, no latency. Its latency is reported when it is on.
+- The console state is saved with the session.
+
+![FMX STEMDRIVE](docs/stems_view.png)
 ## New in 0.12.0
 
 - **SESSION bar** under every view:

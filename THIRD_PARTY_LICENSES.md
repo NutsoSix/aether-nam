@@ -28,6 +28,22 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+## FMX StemDrive
+
+The FMX STEMDRIVE stage is the FMX StemDrive 0.1.0 console (FMX Host 0.5.5 +
+StemDrive Console 0.7.1; Noizefield / NutsoSix, AGPLv3), built in.
+
+## Wasmtime
+
+https://github.com/bytecodealliance/wasmtime - Apache License 2.0 with LLVM
+exception. Runs the Flow Spaces' DSP (WebAssembly) natively. Statically linked.
+
+## Microsoft Edge WebView2
+
+The FMX STEMDRIVE console and its Spaces' UI use the WebView2 runtime installed
+on Windows (static loader from the WebView2 SDK, BSD-style license, Copyright
+Microsoft Corporation).
+
 ## JUCE 9.0.1
 
 https://github.com/juce-framework/JUCE
@@ -59,3 +75,6 @@ https://github.com/nlohmann/json — MIT License (bundled with NeuralAmpModelerC
 ## Fonts
 
 Audiowide and Lato — SIL Open Font License 1.1. Droid Sans Mono — Apache License 2.0.
+
+Flow and Flow Music are names of their owners; Aether NAM is not affiliated with
+them. FMX STEMDRIVE loads `.fmx` files that you made or have the right to use.
