@@ -1,5 +1,42 @@
 # Aether NAM changelog
 
+## 0.14.0 — Aether NAM MO (multi-out instrument)
+
+A second plugin, **Aether NAM MO**, installed next to Aether NAM Tape (same
+installer, on by default). It is the same Aether NAM with the FMX STEMDRIVE
+stage's channels on their own DAW outputs:
+
+- **Outputs**: **Output** (the whole Aether chain) + **Ch 1 … Ch 16** (one per
+  console channel). No StemDrive Return needed.
+- **Input**: the song arrives on **Audio In**, a sidechain input (that is how
+  Ableton Live and Cubase feed another track into an instrument). It takes MIDI
+  too, so FMX instrument Spaces in the console play.
+- **Out** on each console channel: **Direct** (default: only its Ch output),
+  **Both** (its Ch output and the console master into Aether's chain), or
+  **Master** (only the chain). A Ch output switched off in the DAW falls back
+  to Master, and the channel strip says so in red.
+- **Lined up**: the Ch outputs are delayed by the latency of the stages after
+  the console (NAM oversampling, tape, Volfsabre DAC, Argent look-ahead,
+  AnalogX host), so every stem track stays in time with Output. In **Post**
+  position only the stages after the amp count.
+- Mix and Output of the FMX STEMDRIVE stage act on the console master (the
+  chain), not on the Ch outputs.
+- The console window shows **MULTI-OUT** and **AUDIO IN** (off in DAW /
+  silent / the level) to make DAW routing problems visible.
+
+**Ableton Live**: put Aether NAM MO on a MIDI track and switch the FMX
+STEMDRIVE stage on (STEMS view). In its **Sidechain** section set *Audio From*
+to the song's track, and set the song track's *Audio To* to *Sends Only*. For
+each stem make an audio track: *Audio From* = the MIDI track → **Aether NAM MO |
+Ch n**, *Monitor* = In. The MIDI track itself plays Output.
+
+**Cubase**: add Aether NAM MO as an instrument track, activate its outputs in
+the instrument's output list, activate *Side-Chain* and route the song's track
+to it.
+
+The console copy inside Aether NAM also gets FMX StemDrive 0.1.2's AUDIO IN
+readout. Aether NAM Tape (the effect) is otherwise unchanged.
+
 ## 0.13.1 — StemDrive Return 0.8.0 support
 
 - Send bus: the console part now publishes its audio thread, so StemDrive
