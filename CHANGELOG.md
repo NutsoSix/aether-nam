@@ -1,5 +1,13 @@
 # Aether NAM changelog
 
+## 0.13.1 — StemDrive Return 0.8.0 support
+
+- Send bus: the console part now publishes its audio thread, so StemDrive
+  Return 0.8.0 (in StemDrive Console 0.7.2 / FMX StemDrive 0.1.1) can skip a
+  pointless wait when the DAW runs a Return before the console on the same
+  thread, and switch to Low after 2 buffers instead of stalling 4. The bus
+  layout is unchanged; older Returns still work.
+
 ## 0.13.0 — FMX STEMDRIVE
 
 The FMX StemDrive console (FMX Host merged into StemDrive Console) is now one

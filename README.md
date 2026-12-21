@@ -15,12 +15,20 @@ Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ## Download
 
-Get **AetherNam-0.13.0-Windows-Setup.exe** from the
+Get **AetherNam-0.13.1-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice) and the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
+
+## New in 0.13.1
+
+- Send bus: the console part now publishes its audio thread, so StemDrive
+  Return 0.8.0 (in StemDrive Console 0.7.2 / FMX StemDrive 0.1.1) can skip a
+  pointless wait when the DAW runs a Return before the console on the same
+  thread, and switch to Low after 2 buffers instead of stalling 4. The bus
+  layout is unchanged; older Returns still work.
 
 ## New in 0.13.0
 
