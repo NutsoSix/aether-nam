@@ -15,13 +15,39 @@ Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ## Download
 
-Get **AetherNam-0.14.0-Windows-Setup.exe** from the
+Get **AetherNam-0.15.0-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice), Aether NAM MO (the multi-out
 instrument version) and the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
+
+## New in 0.15.0: REFERENCE SYSTEM (the Cab stage's hi-fi speakers)
+
+The Cab stage gets a **Speakers** switch: **Guitar cab (IR file)**, as before,
+or **Reference system**. The reference system plays your signal on an
+ultra-high-end hi-fi rig in a listening room, the "two million dollar sound
+system" kind. It needs no IR file. It's a house model, not measurements of any
+one product:
+
+- **Towers**: tall full-range speakers with deep bass extension (flat to
+  40 Hz, 18 Hz corner), a touch of lower-mid weight, a relaxed presence region
+  so a loud midrange never shouts (-1 dB at 2.8 kHz), and ribbon-tweeter air
+  (+1.5 dB from 11 kHz).
+- **Amps**: high-power monoblocks behind a very linear preamp. Clean and
+  uncompressed, so peaks stay big and quiet passages stay delicate.
+- **Room**: early reflections from the side and back walls (7–27 ms), for depth.
+- **Stage**: the center stays locked and the sides open up, so the speakers
+  "disappear". Bass below 120 Hz stays centered.
+- **Wall bass**: the towers stand near the front wall. 0–100 % adds 0 to +5 dB
+  below 90 Hz.
+
+IR mix, IR level and Auto level work in both modes. Presence and Low cut are
+guitar-cab shaping, so they're off in Reference system mode. Zero latency.
+Loading an IR switches Speakers back to Guitar cab. Old sessions keep their
+guitar cab. The flow strip shows **REF SYS** while it's active. Aether NAM MO
+gets it too.
 
 ## New in 0.14.0: Aether NAM MO (multi-out instrument)
 
