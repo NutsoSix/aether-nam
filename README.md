@@ -15,13 +15,19 @@ Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ## Download
 
-Get **AetherNam-0.15.1-Windows-Setup.exe** from the
+Get **AetherNam-0.15.2-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice), Aether NAM MO (the multi-out
 instrument version) and the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
+
+## New in 0.15.2: published by NutsoSix
+
+The plugin and the installer now name NutsoSix as the publisher (was
+Noizefield). Plugin IDs, the sound and saved sessions are unchanged. A DAW that
+sorts plugins by maker lists it under NutsoSix after a rescan.
 
 ## New in 0.15.1: Browse no longer freezes
 

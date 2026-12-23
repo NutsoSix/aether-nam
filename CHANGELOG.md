@@ -1,5 +1,11 @@
 # Aether NAM changelog
 
+## 0.15.2 — published by NutsoSix
+
+The plugin and the installer now name NutsoSix as the publisher (was
+Noizefield). Plugin IDs, the sound and saved sessions are unchanged. A DAW that
+sorts plugins by maker lists it under NutsoSix after a rescan.
+
 ## 0.15.1 — Browse no longer freezes
 
 - **Fixed:** in the FMX STEMDRIVE console, clicking **+ insert** or **Browse…**
