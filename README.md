@@ -16,13 +16,48 @@ Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ## Download
 
-Get **AetherNam-0.18.0-Windows-Setup.exe** from the
+Get **AetherNam-0.19.0-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice), Aether NAM MO (the multi-out
 instrument version) and the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
+
+## New in 0.19.0: TRANSIENT 99, a transient shaper before the compressors, and ASR-10 PITCH
+
+**Comps > TRANSIENT** (new tab), in Aether NAM Tape and Aether NAM MO:
+
+- **ATTACK** makes the start of every hit louder (up to +20 dB) or softer (down to
+  -12 dB). **SUSTAIN** makes the tails longer or shorter. There is no threshold: quiet
+  and loud hits are shaped alike.
+- **SPEED**, 2 to 60 ms: how much of the start ATTACK works on, from the click to the
+  whole punch.
+- **LINK** (same gain on both channels), **OUTPUT**, **MIX**, and **Position**: Post (master
+  bus) or Pre (into the amp), always before the compressors.
+- The display shows the sound before and after, and the gain that shapes it.
+- **SNAPPY DRUMS, KICK PUNCH, BIG ROOM, BUS GLUE, TAME:** starting points that switch
+  it on.
+- No added latency. Off by default, so older sessions sound as before.
+- SUSTAIN sounds exactly as in the Transient99 plugin. It also moves the overall
+  level, most in the bass; OUTPUT evens it out. ATTACK and SPEED are new: in
+  Transient99 0.1.0 they had no effect.
+
+### ASR-10 PITCH
+
+**PITCH** on the ASR-10 faceplate (and "ASR pitch" on the Sampler page), -24 to +24
+semitones, before the ASR-10's converter:
+
+- **SHIFT:** the pitch really moves and the tempo stays. Every hit restarts on time, within
+  about 2 to 6 ms, the most at a full octave.
+- **TONE:** the tune stays; only the grain and top end of the pitched sample come through.
+- **Down:** dense and grainy. The lower the key, the more of the stored sound's images come
+  through, with a little more low end and width.
+- **Up:** smooth. The sound is band-limited before it is stored, so almost nothing folds back,
+  with a light lift on top.
+- Turn the ASR-10's **MIX** down for the original with the pitched sound under it.
+- No latency is reported to the DAW. At 0 st nothing changes, so older sessions sound as before.
+- A voicing in the style of the ASR-10, not a measurement of a real unit.
 
 ## New in 0.18.0: MICVAULT, 128 microphones in the chain
 
