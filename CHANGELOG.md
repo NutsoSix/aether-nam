@@ -1,5 +1,29 @@
 # Aether NAM changelog
 
+## 0.16.0 — INSTRUMENT slot in Aether NAM MO
+
+**Comps > PLUGINS > INSTRUMENT** (Aether NAM MO only):
+
+- **Choose instrument...** loads any VST3 instrument. The track's MIDI plays it
+  and its sound joins Audio In at the start of the chain: the STEMDRIVE console,
+  the compressors, the amp, tape and cab all work on it. Its main stereo output
+  is used. The AnalogX effect host is on the tab beside it; both can run.
+- **Level** and **Instrument on** are automatable. Switching off releases held notes.
+- The instrument, its sound and its settings are saved with the session. If it is
+  missing on another PC, the panel names it and the session keeps its settings.
+- Its latency is reported to the DAW, and Audio In is delayed to match.
+- **Drag and drop** onto the plugin window (not onto the STEMDRIVE console view):
+  a **.vst3** instrument goes to INSTRUMENT and a .vst3 effect to the ANALOGX tab.
+  An Ableton preset or rack (**.adv, .adg**) or a **.vstpreset** brings the first VST3
+  instrument and the first VST3 effect in it, with their settings. Ableton's and
+  Bitwig's own devices (Operator, Polysynth...) run only inside those DAWs.
+- **MIDI 2.0 detail:** velocity finer than 127 steps, and per-note tuning,
+  pressure and timbre, reach the instrument when your DAW sends them. The
+  instrument decides what it does with them. FMX Spaces in the console take
+  velocity in 127 steps: that is the .fmx format's own limit.
+
+Aether NAM Tape (the effect) is unchanged.
+
 ## 0.15.2 — published by NutsoSix
 
 The plugin and the installer now name NutsoSix as the publisher (was
