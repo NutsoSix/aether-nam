@@ -1,5 +1,22 @@
 # Aether NAM changelog
 
+## 0.18.0 — MICVAULT, 128 microphones in the chain
+
+**MIC** (new view, top right), in Aether NAM Tape and Aether NAM MO:
+
+- **The whole MicVault 2.1 locker:** 64 studio and 64 stage microphones and
+  Reference Direct, with the same sound as the MicVault plugin.
+- **Position:** Pre, into the EQs, comps and the amp (after the STEMDRIVE console),
+  or Post, right after the amp, tape and cab.
+- **Pattern**, **Axis**, **Distance**, **Proximity**, **Pad**, **Low cut**, **Color** (the mic's
+  tube or transformer), **Phase**, **Output**, **Mix** and **off-axis correction**. **NATIVE**
+  sets the mic's own pattern.
+- **VOCALS, DRUMS, VOICE-OVER, GUITAR, STAGE:** starting points that switch the mic on.
+- No added latency. Off by default, so older sessions sound as before. SESSION
+  snapshots keep their own microphone.
+- The mics are voicings in the style of classic studio and stage microphones, not
+  measurements of single units.
+
 ## 0.17.0 — EFFECT CHAIN in Aether NAM MO
 
 **Comps > PLUGINS > EFFECT CHAIN** (Aether NAM MO only):

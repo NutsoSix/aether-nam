@@ -8,20 +8,40 @@ ONYX bus, AURUM 67 vari-mu, TUNGSTEN tube, ARGENT DS mastering and the RACK: FET
 opto, diode bridge, PWM and VCA), the GNARLY resonant filter, a VST3 host slot,
 six state-space mastering EQs, a master-grade loudness meter, a Session Console
 (A-D rig snapshots, loudness-matched compare, whole-chain delta), DRIVE MORPH and
-GENRE ASSIST, and FMX STEMDRIVE (a stem-splitting console with Flow `.fmx` Spaces as a stage).
+GENRE ASSIST, FMX STEMDRIVE (a stem-splitting console with Flow `.fmx` Spaces as a stage)
+and MICVAULT (64 studio and 64 stage microphones as a stage).
 Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ![Aether NAM](docs/screenshot.png)
 
 ## Download
 
-Get **AetherNam-0.17.0-Windows-Setup.exe** from the
+Get **AetherNam-0.18.0-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice), Aether NAM MO (the multi-out
 instrument version) and the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
+
+## New in 0.18.0: MICVAULT, 128 microphones in the chain
+
+**MIC** (new view, top right), in Aether NAM Tape and Aether NAM MO:
+
+- **The whole MicVault 2.1 locker:** 64 studio and 64 stage microphones and
+  Reference Direct, with the same sound as the MicVault plugin.
+- **Position:** Pre, into the EQs, comps and the amp (after the STEMDRIVE console),
+  or Post, right after the amp, tape and cab.
+- **Pattern**, **Axis**, **Distance**, **Proximity**, **Pad**, **Low cut**, **Color** (the mic's
+  tube or transformer), **Phase**, **Output**, **Mix** and **off-axis correction**. **NATIVE**
+  sets the mic's own pattern.
+- **VOCALS, DRUMS, VOICE-OVER, GUITAR, STAGE:** starting points that switch the mic on.
+- No added latency. Off by default, so older sessions sound as before. SESSION
+  snapshots keep their own microphone.
+- The mics are voicings in the style of classic studio and stage microphones, not
+  measurements of single units.
+
+![The MIC view](docs/mic_view.png)
 
 ## New in 0.17.0: EFFECT CHAIN in Aether NAM MO
 
