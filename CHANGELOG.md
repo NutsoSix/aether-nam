@@ -1,5 +1,16 @@
 # Aether NAM changelog
 
+## 0.15.1 — Browse no longer freezes
+
+- **Fixed:** in the FMX STEMDRIVE console, clicking **+ insert** or **Browse…**
+  could freeze the plugin until you clicked outside the DAW, and then needed a
+  second click. The insert menu is now part of the console's page: the first
+  click opens it and nothing is blocked.
+- **Fixed:** file windows (NAM captures, cab IRs, library folders, VST3 and .fmx
+  files) now belong to the window they were opened from and come to the front,
+  so they can no longer open behind it.
+- The sound and saved sessions are unchanged.
+
 ## 0.15.0 — REFERENCE SYSTEM (the Cab stage's hi-fi speakers)
 
 The Cab stage gets a **Speakers** switch: **Guitar cab (IR file)**, as before,
