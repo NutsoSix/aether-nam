@@ -1,5 +1,29 @@
 # Aether NAM changelog
 
+## 0.17.0 — EFFECT CHAIN in Aether NAM MO
+
+**Comps > PLUGINS > EFFECT CHAIN** (Aether NAM MO only):
+
+- **Up to 32 VST3 effects**, from top to bottom. Each can be switched off, moved,
+  opened or removed.
+- **Racks:** chains side by side, each with its own volume, pan and on / off.
+  **+ Left / Right** makes a pair: one chain for the left output, one for the right.
+  Chains with different latencies are lined up. Pan works as in Live: 0 dB in the
+  centre, +3 dB at the ends.
+- **Drop a Live rack (.adg)** and its VST3 effects load with their settings, order,
+  on / off, parallel chains, chain volume and pan. Live's own devices and Max
+  devices run only inside Live; they are left out and named. Macro mappings are
+  not taken over. From an instrument rack, the first chain is used.
+- **Position:** Post (master bus) or Pre (into the amp). **Mix**, **Output**, and
+  **Own CPU core** for the whole chain. Own core is off at first: it adds latency,
+  and effects that follow the song's tempo need it off.
+- The chain is saved with the session. Missing plugins are named and kept.
+- Dropped effects now go to this chain. The **ANALOGX** tab works as before, and
+  sessions from 0.16.0 open with their effect there.
+- No side-chain input for effects in the chain.
+
+Aether NAM Tape (the effect) is unchanged.
+
 ## 0.16.0 — INSTRUMENT slot in Aether NAM MO
 
 **Comps > PLUGINS > INSTRUMENT** (Aether NAM MO only):
