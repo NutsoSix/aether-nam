@@ -1,5 +1,20 @@
 # Aether NAM changelog
 
+## 0.20.0 — the hosted instrument goes through the NAM and everything (Aether NAM MO)
+
+**Comps > PLUGINS > INSTRUMENT > Through NAM + everything** (on by default), in Aether NAM MO:
+
+- While an instrument plays, STEMDRIVE runs as the last stage. The instrument passes the
+  EQs, compressors, preamp, NAM, tape, cab, bus stages and limiter first, and
+  **Ch 1-16** carry that finished sound. Before, in the Pre position, the Ch outputs left
+  ahead of the NAM.
+- This also moves the console for a song on Audio In, for as long as the instrument is on.
+- Switched off, STEMDRIVE runs where its **Position** says, as in 0.19.1.
+- Console channels are set to **Direct** by default: they play on their Ch output only.
+  **Both** or **Master** sends them to **Output** too.
+
+Aether NAM Tape (the effect) sounds as in 0.19.1.
+
 ## 0.19.1 — the hosted instrument goes through the stems (Aether NAM MO)
 
 With nothing routed to **Audio In**, the usual case on an instrument track, the STEMDRIVE
