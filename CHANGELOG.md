@@ -1,5 +1,19 @@
 # Aether NAM changelog
 
+## 0.19.1 — the hosted instrument goes through the stems (Aether NAM MO)
+
+With nothing routed to **Audio In**, the usual case on an instrument track, the STEMDRIVE
+console silenced the sound of the **INSTRUMENT** slot, and in the Post position the whole
+chain. Now:
+
+- The hosted instrument goes through STEMDRIVE (separators, channels, inserts) and out on
+  **Ch 1-16**, with Audio In on or off, in the Pre and the Post position.
+- The INSTRUMENT page says whether STEMDRIVE is on. It is off by default: switch it on in
+  the STEMS view.
+- The console's **AUDIO IN** readout shows the instrument's level while it plays.
+
+Aether NAM Tape (the effect) sounds as in 0.19.0.
+
 ## 0.19.0 — TRANSIENT 99, a transient shaper before the compressors, and ASR-10 PITCH
 
 **Comps > TRANSIENT** (new tab), in Aether NAM Tape and Aether NAM MO:

@@ -16,13 +16,27 @@ Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ## Download
 
-Get **AetherNam-0.19.0-Windows-Setup.exe** from the
+Get **AetherNam-0.19.1-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice), Aether NAM MO (the multi-out
 instrument version) and the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
+
+## New in 0.19.1: the hosted instrument goes through the stems (Aether NAM MO)
+
+With nothing routed to **Audio In**, the usual case on an instrument track, the STEMDRIVE
+console silenced the sound of the **INSTRUMENT** slot, and in the Post position the whole
+chain. Now:
+
+- The hosted instrument goes through STEMDRIVE (separators, channels, inserts) and out on
+  **Ch 1-16**, with Audio In on or off, in the Pre and the Post position.
+- The INSTRUMENT page says whether STEMDRIVE is on. It is off by default: switch it on in
+  the STEMS view.
+- The console's **AUDIO IN** readout shows the instrument's level while it plays.
+
+Aether NAM Tape (the effect) sounds as in 0.19.0.
 
 ## New in 0.19.0: TRANSIENT 99, a transient shaper before the compressors, and ASR-10 PITCH
 
