@@ -16,13 +16,35 @@ Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ## Download
 
-Get **AetherNam-0.20.0-Windows-Setup.exe** from the
+Get **AetherNam-0.21.0-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice), Aether NAM MO (the multi-out
 instrument version) and the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
+
+## New in 0.21.0: REVERB, slowed reverb and room reverb
+
+**REVERB** (new view), in Aether NAM Tape and Aether NAM MO:
+
+- **SLOWED:** the "slowed + reverb" sound, in time with the song. The whole sound is
+  pitched down like a slowed record, the tempo stays, and a long, drifting tail is added.
+  **SLOW** goes from 0 to -12 semitones (-3 sounds like 84% speed). **WOBBLE** adds the
+  slow speed drift of a worn tape.
+- **ROOM:** early reflections and a short tail. No pitch change, no added latency.
+- **SIZE, DECAY** (0.1 to 15 s), **PRE-DELAY, TONE** (how dark the tail is), **LOW CUT**
+  (reverb only), **WIDTH, MIX, OUTPUT.** Mix at 0% in SLOWED leaves the slowed sound
+  without reverb.
+- **Position:** Post (the finished mix, before the ARGENT limiter) or Pre (into the amp).
+- **SLOWED + REVERB, DEEP SLOWED, UNDERWATER, SMALL ROOM, STUDIO ROOM, BIG ROOM:**
+  starting points that switch it on.
+- SLOWED adds 13 ms of latency, reported to the DAW. Off by default, so older sessions
+  sound as before.
+- To keep the tempo, SLOWED leaves out short pieces of the sound between the hits. It
+  does not make the song longer.
+
+![The REVERB view](docs/reverb_view.png)
 
 ## New in 0.20.0: the hosted instrument goes through the NAM and everything (Aether NAM MO)
 
