@@ -24,6 +24,36 @@ zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
 
+## Stems on their own DAW tracks, with StemDrive Return
+
+Aether NAM Tape has a stem console built in (the **STEMS** view). With **StemDrive
+Return**, each stem plays on its own audio track. Return is a separate small plugin: it
+comes with the [NutsoSix Master Suite](https://github.com/NutsoSix/master-suite/releases/latest)
+and with [StemDrive Console](https://github.com/NutsoSix/stemdrive-console/releases/latest).
+
+1. Put Aether NAM Tape on the song's track. In the **STEMS** view, switch it on and
+   leave **Mix** at 100%.
+2. Choose the **Position**. **Post** gives stems that already have the NAM, tape and
+   cab sound. **Pre** gives stems from before the NAM.
+3. Click **OPEN CONSOLE** and load **StemDrive Split**. Leave **SEND** on Bus 1.
+4. Make one audio track per stem, put StemDrive Return on each and pick the stem.
+5. Ableton Live: set *Audio From* to the Aether track and *Monitor* to **In**.
+
+**The sound:** in Post, the whole song hits the amp, tape and cab together, so the
+parts share one tone. Then you split it and give each stem its own drive, level and
+effects. In Pre, you get the stems from before the NAM, with only the console's drive
+on them, ready for a different treatment on every track.
+
+A stem that plays on a Return leaves Aether's own output, so you don't hear it twice.
+Set the channel's **Out** to **Return + Master** to keep it in both. Stages after the
+console, such as the limiter, don't reach the Returns.
+
+In Post, a Return doesn't count the delay of the stages before the console. If the
+stems sound late, switch off NAM oversampling and GPU, or correct it with the track's
+delay setting.
+
+Aether NAM MO doesn't use Return: its stems come out on Ch 1-16.
+
 ## New in 0.21.0: REVERB, slowed reverb and room reverb
 
 **REVERB** (new view), in Aether NAM Tape and Aether NAM MO:
