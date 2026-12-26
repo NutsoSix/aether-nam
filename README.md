@@ -16,10 +16,11 @@ Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ## Download
 
-Get **AetherNam-0.21.0-Windows-Setup.exe** from the
+Get **AetherNam-0.22.0-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice), Aether NAM MO (the multi-out
-instrument version) and the standalone app. A portable
+instrument version), Aether NAM Return (a stem through its own full chain) and
+the standalone app. A portable
 zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
@@ -121,6 +122,31 @@ stems sound late, switch off NAM oversampling and GPU, or correct it with the tr
 delay setting.
 
 Aether NAM MO doesn't use Return: its stems come out on Ch 1-16.
+
+## New in 0.22.0: Aether NAM Return, NAM and every effect on each stem
+
+![Aether NAM Return](docs/return_view.png)
+
+**Aether NAM Return** is a new VST3 effect: StemDrive Return and the full Aether
+NAM in one plugin. Pick a stem in the bar at the top, and that stem goes through
+its own preamp, NAM models, tape, cab, EQs, compressors, mics and reverb.
+
+1. Put a console on the song: StemDrive Console, FMX StemDrive, or Aether NAM
+   Tape with its STEMS stage on. Send Bus: Bus 1.
+2. Add an audio track per stem and put Aether NAM Return on each. A fresh one
+   picks the next free stem by itself.
+3. Shape every stem on its own. The console's channel leaves its master while a
+   Return plays it (Out: Auto).
+
+- For guaranteed zero latency in Ableton Live, set the track's Audio From to the
+  console's track and Monitor to In.
+- Bus, stem, level and latency are saved with the song. Snapshots A-D and a
+  sound saved in Aether NAM Tape change the chain, not the chosen stem.
+- Each instance is a full Aether NAM, so NAM models on many stems need CPU.
+  Eco CPU, GPU or freezing a track help.
+- The MO builds have no send bus: use Aether NAM Tape, not MO, as the console.
+
+Aether NAM Tape and Aether NAM MO sound the same as 0.21.0.
 
 ## New in 0.21.0: REVERB, slowed reverb and room reverb
 

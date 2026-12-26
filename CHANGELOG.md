@@ -1,5 +1,28 @@
 # Aether NAM changelog
 
+## 0.22.0 — Aether NAM Return, NAM and every effect on each stem
+
+**Aether NAM Return** is a new VST3 effect: StemDrive Return and the full Aether
+NAM in one plugin. Pick a stem in the bar at the top, and that stem goes through
+its own preamp, NAM models, tape, cab, EQs, compressors, mics and reverb.
+
+1. Put a console on the song: StemDrive Console, FMX StemDrive, or Aether NAM
+   Tape with its STEMS stage on. Send Bus: Bus 1.
+2. Add an audio track per stem and put Aether NAM Return on each. A fresh one
+   picks the next free stem by itself.
+3. Shape every stem on its own. The console's channel leaves its master while a
+   Return plays it (Out: Auto).
+
+- For guaranteed zero latency in Ableton Live, set the track's Audio From to the
+  console's track and Monitor to In.
+- Bus, stem, level and latency are saved with the song. Snapshots A-D and a
+  sound saved in Aether NAM Tape change the chain, not the chosen stem.
+- Each instance is a full Aether NAM, so NAM models on many stems need CPU.
+  Eco CPU, GPU or freezing a track help.
+- The MO builds have no send bus: use Aether NAM Tape, not MO, as the console.
+
+Aether NAM Tape and Aether NAM MO sound the same as 0.21.0.
+
 ## 0.21.0 — REVERB, slowed reverb and room reverb
 
 **REVERB** (new view), in Aether NAM Tape and Aether NAM MO:
