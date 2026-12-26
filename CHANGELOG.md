@@ -1,5 +1,17 @@
 # Aether NAM changelog
 
+## 0.22.1 — the stems console is a real desk
+
+The FMX STEMDRIVE console (STEMS, Open Console) in Aether NAM Tape, MO and Return
+has the same look as FMX StemDrive 0.3.0: painted steel channel modules between
+walnut cheeks, knurled knobs with coloured caps, stem names on scribble tape, lit
+buttons, LED ladders, long-throw faders with a dB scale and a leather arm rest.
+
+- **New:** a VU meter on the console's master (0 VU = a peak of -8 dBFS).
+- **New:** on a high-density screen (150 % scaling and more) the desk scales to the
+  window, so a whole strip fits, from Gain to Mute.
+- The sound, the parameters and saved sessions are unchanged.
+
 ## 0.22.0 — Aether NAM Return, NAM and every effect on each stem
 
 **Aether NAM Return** is a new VST3 effect: StemDrive Return and the full Aether

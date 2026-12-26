@@ -16,7 +16,7 @@ Made for vocals, drums, bass, guitars, buses and whole mixes.
 
 ## Download
 
-Get **AetherNam-0.22.0-Windows-Setup.exe** from the
+Get **AetherNam-0.22.1-Windows-Setup.exe** from the
 [latest release](https://github.com/NutsoSix/aether-nam/releases/latest).
 It installs the VST3 (folder of your choice), Aether NAM MO (the multi-out
 instrument version), Aether NAM Return (a stem through its own full chain) and
@@ -122,6 +122,20 @@ stems sound late, switch off NAM oversampling and GPU, or correct it with the tr
 delay setting.
 
 Aether NAM MO doesn't use Return: its stems come out on Ch 1-16.
+
+## New in 0.22.1: the stems console is a real desk
+
+![The stems console](docs/stems_console.png)
+
+The FMX STEMDRIVE console (STEMS, Open Console) in Aether NAM Tape, MO and Return
+has the same look as FMX StemDrive 0.3.0: painted steel channel modules between
+walnut cheeks, knurled knobs with coloured caps, stem names on scribble tape, lit
+buttons, LED ladders, long-throw faders with a dB scale and a leather arm rest.
+
+- **New:** a VU meter on the console's master (0 VU = a peak of -8 dBFS).
+- **New:** on a high-density screen (150 % scaling and more) the desk scales to the
+  window, so a whole strip fits, from Gain to Mute.
+- The sound, the parameters and saved sessions are unchanged.
 
 ## New in 0.22.0: Aether NAM Return, NAM and every effect on each stem
 
