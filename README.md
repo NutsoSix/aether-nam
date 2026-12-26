@@ -24,6 +24,74 @@ zip and the full source are on the same page.
 
 Requirements: Windows 10/11 x64, a CPU with AVX2.
 
+## The sound
+
+Real amp, preamp and tape captures inside a warm, analog-style chain. Go from clean
+and silky to thick, gritty or crushed. Add tape wobble, 12-bit sampler crunch,
+compression that glues or punches, and reverb that drifts like a slowed record but
+stays in time.
+
+## Features
+
+**Neural captures**
+
+- Loads `.nam` models, AIDA-X and GuitarML `.json` models (knob-conditioned ones too)
+  and `.wav` linear models.
+- Morph between up to three captures, or split the sound into up to 3 bands.
+- 2x, 4x or 8x oversampling for cleaner saturation.
+- Can run models on the graphics card or on several CPU cores. Eco CPU lowers the load.
+- NAM Manager sorts your models and pairs left and right files.
+
+**Tone**
+
+- 13 preamps, from transparent to silky tube to dirty germanium, each with its own
+  faceplate.
+- Tape machine with speed, NAB/IEC EQ, bias, wow, flutter, wear, azimuth and hiss.
+- Zero-latency cabinet impulse responses, or a hi-fi speaker system in a room.
+- S-50 and ASR-10 sampler colour with full faceplate views, and pitch control on the
+  ASR-10.
+- MICVAULT: 128 microphone voicings, 64 studio and 64 stage.
+
+**Dynamics and EQ**
+
+- 10 compressors: FET, opto, tube, vari-mu, diode bridge, PWM, VCA, bus and mastering.
+- TRANSIENT 99 for more punch or longer tails.
+- GNARLY drive with a resonant filter.
+- 6 mastering EQs.
+
+**Space**
+
+- REVERB: small to big rooms, or SLOWED for the slowed + reverb sound, pitched down but
+  still in time.
+
+**Stems**
+
+- Splits a song into 14 parts, each with its own drive, gain and insert.
+- Send any stem to its own DAW track with StemDrive Return (see below).
+
+**Mixing tools**
+
+- A-D snapshots, with MATCH to compare them at the same loudness.
+- DRIVE MORPH moves the whole chain from open to molten with one knob.
+- GENRE ASSIST listens to the song, sets a starting point and lists every knob it moved.
+- MASTER METER for loudness and true peak.
+
+**Aether NAM MO:** the same plugin as a multi-out instrument. It hosts another VST3
+instrument and plays it through the NAM and the whole chain, runs up to 32 VST3 effects
+in chains or racks, and sends stems out on Ch 1-16.
+
+![S-50 page](docs/s50_page.png)
+
+## Quick start
+
+1. Put it on a track and load a `.nam` model.
+2. For preamp, tape or compressor captures, switch **Outboard** on.
+3. Pick a preamp, then set **Preamp gain** and **NAM drive**.
+4. Add only the stages you need, then compare setups with **A-D** and **MATCH**.
+
+NAM models and impulse responses are not included. The gear-style sounds are voicings in
+the style of classic equipment, not made or endorsed by the original makers.
+
 ## Stems on their own DAW tracks, with StemDrive Return
 
 Aether NAM Tape has a stem console built in (the **STEMS** view). With **StemDrive
@@ -479,18 +547,6 @@ All **143** GuitarML-format models of the AnalogX Genesis profile library (LSTM,
   (difference about -61 dB).
 
 Full history: [CHANGELOG.md](CHANGELOG.md).
-
-## What's inside
-
-- NAM engine: `.nam`, `.json` (incl. knob-conditioned) and `.wav` linear models, 3-capture morph, up to
-  3 bands, 2x / 4x / 8x oversampling, Multi-core, GPU, Eco CPU.
-- 13 studio console / mic preamps with their own faceplate skins.
-- Tape machine (speed, NAB/IEC, bias, wow & flutter, wear, azimuth, hiss).
-- Zero-latency cabinet IR stage.
-- S-50 and ASR-10 sampler engines with full faceplate views.
-- Volfsabre: gold FET mastering compressor in its own window.
-
-![S-50 page](docs/s50_page.png)
 
 ## License
 
